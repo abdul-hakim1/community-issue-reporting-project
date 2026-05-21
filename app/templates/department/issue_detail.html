@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="panel">
+  {% if issue %}
+  <div class="page-heading"><h1>{{ issue.title }}</h1><span class="status-pill status-{{ issue.status }}">{{ issue.status|replace('_',' ')|title }}</span></div>
+  <p class="text-muted">{{ issue.category_name }} - {{ issue.location }}</p>
+  <p>{{ issue.description }}</p>
+  {% if issue.image_path %}<img class="evidence-img" src="{{ url_for('static', filename=issue.image_path) }}" alt="Issue evidence">{% endif %}
+  <hr>
+  <form method="post" class="row g-3 mb-4">
+    <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+    <div class="col-md-4"><label class="form-label">Status</label><select class="form-select" name="status">{% for s in ['assigned','in_progress','resolved','closed'] %}<option value="{{ s }}" {% if issue.status==s %}selected{% endif %}>{{ s|replace('_',' ')|title }}</option>{% endfor %}</select></div>
+    <div class="col-12"><label class="form-label">Progress Comment</label><textarea class="form-control" name="comment" rows="4"></textarea></div>
+    <div class="col-12"><button class="btn btn-primary">Save Update</button></div>
+  </form>
+  <h2>Comments</h2>
+  {% for comment in comments %}<div class="comment"><strong>{{ comment.full_name }}</strong><p>{{ comment.comment }}</p></div>{% else %}<p class="text-muted">No comments yet.</p>{% endfor %}
+  {% else %}
+  <h1>Issue not found</h1>
+  {% endif %}
+</div>
+{% endblock %}

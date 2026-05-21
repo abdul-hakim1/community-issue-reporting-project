@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-heading"><h1>Departments</h1></div>
+<div class="panel mb-4">
+  <form method="post" class="row g-3">
+    <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+    <div class="col-md-3"><input class="form-control" name="name" placeholder="Department name" required></div>
+    <div class="col-md-3"><input class="form-control" type="email" name="contact_email" placeholder="Email"></div>
+    <div class="col-md-2"><input class="form-control" name="contact_phone" placeholder="Phone"></div>
+    <div class="col-md-3"><input class="form-control" name="description" placeholder="Description"></div>
+    <div class="col-md-1"><button class="btn btn-primary w-100">Add</button></div>
+  </form>
+</div>
+<div class="panel table-responsive"><table class="table"><thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Description</th></tr></thead><tbody>{% for department in departments %}<tr><td>{{ department.name }}</td><td>{{ department.contact_email }}</td><td>{{ department.contact_phone }}</td><td>{{ department.description }}</td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}

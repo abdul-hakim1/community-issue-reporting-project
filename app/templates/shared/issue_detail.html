@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="panel">
+  <div class="page-heading"><h1>{{ issue.title if issue else "Issue not found" }}</h1>{% if issue %}<span class="status-pill status-{{ issue.status }}">{{ issue.status|replace('_',' ')|title }}</span>{% endif %}</div>
+  {% if issue %}
+    <p class="text-muted">{{ issue.category_name }} - {{ issue.location }}</p>
+    <p>{{ issue.description }}</p>
+    {% if issue.image_path %}<img class="evidence-img" src="{{ url_for('static', filename=issue.image_path) }}" alt="Issue evidence">{% endif %}
+    <hr>
+    <h2>Comments</h2>
+    {% for comment in comments %}<div class="comment"><strong>{{ comment.full_name }}</strong><p>{{ comment.comment }}</p></div>{% else %}<p class="text-muted">No comments yet.</p>{% endfor %}
+    <h2>Status History</h2>
+    {% for item in history %}<div class="history-item">{{ item.old_status or 'new' }} -> {{ item.new_status }} <span>{{ item.created_at }}</span></div>{% else %}<p class="text-muted">No history yet.</p>{% endfor %}
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-heading"><h1>Admin Dashboard</h1><a class="btn btn-outline-primary" href="{{ url_for('admin.reports') }}"><i class="bi bi-file-earmark-bar-graph me-2"></i>Reports</a></div>
+<div class="row g-3 mb-4">
+  <div class="col-md-4"><div class="metric-card"><span>Users</span><strong>{{ user_count }}</strong></div></div>
+  <div class="col-md-4"><div class="metric-card"><span>Total Issues</span><strong>{{ issue_count }}</strong></div></div>
+  <div class="col-md-4"><div class="metric-card"><span>Resolved</span><strong>{{ resolved_count }}</strong></div></div>
+</div>
+<div class="row g-4">
+  <div class="col-lg-6"><div class="panel"><h2>Issues by Status</h2><canvas id="statusChart" data-chart='{{ status_stats|tojson }}'></canvas></div></div>
+  <div class="col-lg-6"><div class="panel"><h2>Issues by Category</h2><canvas id="categoryChart" data-chart='{{ category_stats|tojson }}'></canvas></div></div>
+</div>
+{% endblock %}

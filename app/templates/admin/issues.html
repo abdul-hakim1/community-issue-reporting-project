@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-heading"><h1>All Issues</h1></div>
+<form class="filter-bar">
+  <input class="form-control" name="search" value="{{ search }}" placeholder="Search title, location, reporter">
+  <select class="form-select" name="status"><option value="">All statuses</option>{% for s in ['submitted','assigned','in_progress','resolved','closed','rejected'] %}<option value="{{ s }}" {% if status==s %}selected{% endif %}>{{ s|replace('_',' ')|title }}</option>{% endfor %}</select>
+  <button class="btn btn-outline-primary">Search</button>
+</form>
+<div class="panel table-responsive">
+  <table class="table align-middle">
+    <thead><tr><th>Issue</th><th>Reporter</th><th>Category</th><th>Status</th><th>Actions</th></tr></thead>
+    <tbody>
+      {% for issue in issues %}
+      <tr>
+        <td><strong>{{ issue.title }}</strong><div class="text-muted small">{{ issue.location }}</div></td>
+        <td>{{ issue.reporter_name }}</td>
+        <td>{{ issue.category_name }}</td>
+        <td><span class="status-pill status-{{ issue.status }}">{{ issue.status|replace('_',' ')|title }}</span></td>
+        <td class="action-cell">
+          <a class="btn btn-sm btn-outline-primary" href="{{ url_for('admin.assign_issue', issue_id=issue.id) }}">Assign</a>
+          <form method="post" action="{{ url_for('admin.update_status', issue_id=issue.id) }}">
+            <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+            <select class="form-select form-select-sm" name="status" onchange="this.form.submit()">
+              {% for s in ['submitted','assigned','in_progress','resolved','closed','rejected'] %}<option value="{{ s }}" {% if issue.status==s %}selected{% endif %}>{{ s|replace('_',' ')|title }}</option>{% endfor %}
+            </select>
+          </form>
+          <form method="post" action="{{ url_for('admin.delete_issue', issue_id=issue.id) }}" onsubmit="return confirm('Delete this issue?')">
+            <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+            <button class="btn btn-sm btn-outline-danger">Delete</button>
+          </form>
+        </td>
+      </tr>
+      {% else %}
+      <tr><td colspan="5" class="text-muted">No issues found.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-heading"><h1>Manage Users</h1></div>
+<div class="panel mb-4">
+  <h2>Add User</h2>
+  <form method="post" class="row g-3">
+    <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+    <div class="col-md-3"><input class="form-control" name="full_name" placeholder="Full name" required></div>
+    <div class="col-md-3"><input class="form-control" type="email" name="email" placeholder="Email" required></div>
+    <div class="col-md-2"><select class="form-select" name="role"><option value="citizen">Citizen</option><option value="department">Department</option><option value="admin">Admin</option></select></div>
+    <div class="col-md-2"><select class="form-select" name="department_id"><option value="">No department</option>{% for department in departments %}<option value="{{ department.id }}">{{ department.name }}</option>{% endfor %}</select></div>
+    <div class="col-md-1"><input class="form-control" type="password" name="password" placeholder="Password" required></div>
+    <div class="col-md-1"><button class="btn btn-primary w-100">Create</button></div>
+  </form>
+</div>
+<div class="panel table-responsive">
+  <table class="table align-middle"><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th></th></tr></thead><tbody>
+    {% for user in users %}
+    <tr><td>{{ user.full_name }}</td><td>{{ user.email }}</td><td>{{ user.role|title }}</td><td>{{ "Active" if user.is_active else "Inactive" }}</td><td><form method="post" action="{{ url_for('admin.toggle_user', user_id=user.id) }}"><input type="hidden" name="_csrf_token" value="{{ csrf_token() }}"><button class="btn btn-sm btn-outline-primary">Toggle</button></form></td></tr>
+    {% endfor %}
+  </tbody></table>
+</div>
+{% endblock %}

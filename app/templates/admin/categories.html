@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-heading"><h1>Categories</h1></div>
+<div class="panel mb-4"><form method="post" class="row g-3"><input type="hidden" name="_csrf_token" value="{{ csrf_token() }}"><div class="col-md-4"><input class="form-control" name="name" placeholder="Category name" required></div><div class="col-md-6"><input class="form-control" name="description" placeholder="Description"></div><div class="col-md-2"><button class="btn btn-primary w-100">Add</button></div></form></div>
+<div class="panel table-responsive"><table class="table"><thead><tr><th>Name</th><th>Description</th><th>Active</th></tr></thead><tbody>{% for category in categories %}<tr><td>{{ category.name }}</td><td>{{ category.description }}</td><td>{{ "Yes" if category.is_active else "No" }}</td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}

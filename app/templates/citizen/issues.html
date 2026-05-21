@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-heading"><h1>My Reports</h1><a href="{{ url_for('citizen.new_issue') }}" class="btn btn-primary">New Issue</a></div>
+<form class="filter-bar"><select class="form-select" name="status"><option value="">All statuses</option>{% for s in ['submitted','assigned','in_progress','resolved','closed','rejected'] %}<option value="{{ s }}" {% if status==s %}selected{% endif %}>{{ s|replace('_',' ')|title }}</option>{% endfor %}</select><button class="btn btn-outline-primary">Filter</button></form>
+<div class="panel">{% set recent_issues = issues %}{% include "partials/issues_table.html" %}</div>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero-section">
+  <div class="hero-copy">
+    <h1>Community Issue Reporting System</h1>
+    <p>Report local problems, follow municipal action, and keep public service teams accountable from one secure platform.</p>
+    <div class="d-flex gap-2 flex-wrap">
+      <a href="{{ url_for('auth.register') }}" class="btn btn-primary btn-lg"><i class="bi bi-megaphone me-2"></i>Report an Issue</a>
+      <a href="{{ url_for('auth.login') }}" class="btn btn-outline-light btn-lg"><i class="bi bi-box-arrow-in-right me-2"></i>Sign In</a>
+    </div>
+  </div>
+</section>
+<section class="container py-4">
+  <div class="row g-3">
+    <div class="col-md-4"><div class="feature-tile"><i class="bi bi-shield-lock"></i><h2>Secure</h2><p>Role-based access, encrypted passwords, and validated uploads.</p></div></div>
+    <div class="col-md-4"><div class="feature-tile"><i class="bi bi-activity"></i><h2>Trackable</h2><p>Status history, assignments, comments, and citizen notifications.</p></div></div>
+    <div class="col-md-4"><div class="feature-tile"><i class="bi bi-bar-chart"></i><h2>Actionable</h2><p>Dashboards and reports help leaders prioritize municipal service work.</p></div></div>
+  </div>
+</section>
+{% endblock %}

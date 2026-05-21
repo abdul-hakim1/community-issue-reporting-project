@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-heading"><h1>Assigned Issues</h1></div>
+<div class="panel table-responsive">
+  <table class="table align-middle">
+    <thead><tr><th>Issue</th><th>Category</th><th>Location</th><th>Status</th><th></th></tr></thead>
+    <tbody>
+      {% for issue in issues %}
+      <tr><td><strong>{{ issue.title }}</strong></td><td>{{ issue.category_name }}</td><td>{{ issue.location }}</td><td><span class="status-pill status-{{ issue.status }}">{{ issue.status|replace('_',' ')|title }}</span></td><td><a class="btn btn-sm btn-outline-primary" href="{{ url_for('department.issue_detail', issue_id=issue.id) }}">Update</a></td></tr>
+      {% else %}
+      <tr><td colspan="5" class="text-muted">No assigned issues.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

@@ -1,0 +1,19 @@
+<div class="table-responsive">
+  <table class="table align-middle">
+    <thead><tr><th>Title</th><th>Category</th><th>Location</th><th>Status</th><th>Date</th><th></th></tr></thead>
+    <tbody>
+      {% for issue in recent_issues %}
+      <tr>
+        <td class="fw-semibold">{{ issue.title }}</td>
+        <td>{{ issue.category_name }}</td>
+        <td>{{ issue.location }}</td>
+        <td><span class="status-pill status-{{ issue.status }}">{{ issue.status|replace('_',' ')|title }}</span></td>
+        <td>{{ issue.created_at }}</td>
+        <td><a class="btn btn-sm btn-outline-primary" href="{{ url_for('citizen.issue_detail', issue_id=issue.id) }}">View</a></td>
+      </tr>
+      {% else %}
+      <tr><td colspan="6" class="text-muted">No issues found.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>

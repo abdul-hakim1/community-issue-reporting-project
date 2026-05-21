@@ -1,0 +1,18 @@
+<div class="sidebar-inner">
+  <div class="small text-uppercase text-muted mb-2">Workspace</div>
+  {% if session.role == 'citizen' %}
+    <a href="{{ url_for('citizen.dashboard') }}"><i class="bi bi-speedometer2"></i>Dashboard</a>
+    <a href="{{ url_for('citizen.new_issue') }}"><i class="bi bi-plus-circle"></i>Report Issue</a>
+    <a href="{{ url_for('citizen.issues') }}"><i class="bi bi-list-check"></i>My Reports</a>
+    <a href="{{ url_for('citizen.profile') }}"><i class="bi bi-person"></i>Profile</a>
+  {% elif session.role == 'admin' %}
+    <a href="{{ url_for('admin.dashboard') }}"><i class="bi bi-speedometer2"></i>Dashboard</a>
+    <a href="{{ url_for('admin.issues') }}"><i class="bi bi-kanban"></i>Issues</a>
+    <a href="{{ url_for('admin.users') }}"><i class="bi bi-people"></i>Users</a>
+    <a href="{{ url_for('admin.categories') }}"><i class="bi bi-tags"></i>Categories</a>
+    <a href="{{ url_for('admin.departments') }}"><i class="bi bi-diagram-3"></i>Departments</a>
+    <a href="{{ url_for('admin.reports') }}"><i class="bi bi-graph-up"></i>Reports</a>
+  {% elif session.role == 'department' %}
+    <a href="{{ url_for('department.dashboard') }}"><i class="bi bi-clipboard-check"></i>Assigned Issues</a>
+  {% endif %}
+</div>

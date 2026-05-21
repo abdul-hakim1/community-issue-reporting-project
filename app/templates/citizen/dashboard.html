@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-heading"><h1>Citizen Dashboard</h1><a href="{{ url_for('citizen.new_issue') }}" class="btn btn-primary"><i class="bi bi-plus-circle me-2"></i>New Issue</a></div>
+<div class="row g-3 mb-4">
+  {% for item in stats %}
+  <div class="col-md-3"><div class="metric-card"><span>{{ item.status|replace('_',' ')|title }}</span><strong>{{ item.total }}</strong></div></div>
+  {% else %}
+  <div class="col-md-3"><div class="metric-card"><span>Submitted</span><strong>0</strong></div></div>
+  {% endfor %}
+</div>
+<div class="row g-4">
+  <div class="col-lg-8">
+    <div class="panel"><h2>Recent Reports</h2>{% include "partials/issues_table.html" with context %}</div>
+  </div>
+  <div class="col-lg-4">
+    <div class="panel"><h2>Notifications</h2>
+      {% for note in notifications %}<div class="notification-item"><strong>{{ note.title }}</strong><p>{{ note.message }}</p></div>{% else %}<p class="text-muted">No notifications yet.</p>{% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

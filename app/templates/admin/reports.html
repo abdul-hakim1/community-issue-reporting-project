@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-heading"><h1>Reports and Analytics</h1><button class="btn btn-outline-primary" onclick="window.print()"><i class="bi bi-printer me-2"></i>Print</button></div>
+<div class="panel table-responsive">
+  <table class="table"><thead><tr><th>Category</th><th>Status</th><th>Total</th></tr></thead><tbody>{% for row in reports %}<tr><td>{{ row.category }}</td><td>{{ row.status|replace('_',' ')|title }}</td><td>{{ row.total }}</td></tr>{% endfor %}</tbody></table>
+</div>
+{% endblock %}

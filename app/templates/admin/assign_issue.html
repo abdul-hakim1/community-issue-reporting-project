@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="panel form-panel">
+  <h1>Assign Issue</h1>
+  <p class="text-muted">{{ issue.title }} - {{ issue.location }}</p>
+  <form method="post" class="row g-3">
+    <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+    <div class="col-md-6"><label class="form-label">Department</label><select class="form-select" name="department_id" required>{% for department in departments %}<option value="{{ department.id }}">{{ department.name }}</option>{% endfor %}</select></div>
+    <div class="col-12"><label class="form-label">Notes</label><textarea class="form-control" name="notes" rows="4"></textarea></div>
+    <div class="col-12"><button class="btn btn-primary">Assign</button></div>
+  </form>
+</div>
+{% endblock %}
